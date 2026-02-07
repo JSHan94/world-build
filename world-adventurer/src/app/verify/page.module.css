@@ -1,0 +1,140 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background-color: var(--bg-main);
+  padding: 40px 30px;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.topSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  box-shadow: 0 4px 0 var(--accent-gold-shadow);
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  color: var(--text-primary);
+}
+
+.titleSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.description {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.middleSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.verifyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  background-color: var(--bg-card);
+  border-radius: 28px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 3px 0 var(--warm-cream);
+}
+
+.verifyButton:active {
+  transform: scale(0.98);
+}
+
+.verifyButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.verifyButtonText {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.worldIdIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.worldIdIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.errorText {
+  font-size: 13px;
+  color: #e74c3c;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+  max-width: 280px;
+}
+
+.bottomSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.infoText {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+  max-width: 280px;
+}

@@ -1,0 +1,166 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--warm-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.cardOwned {
+  border-color: var(--primary-green);
+}
+
+/* Rarity glow */
+.rarityCommon {
+  border-color: var(--warm-shadow);
+}
+
+.rarityRare {
+  border-color: var(--primary-blue);
+}
+
+.rarityEpic {
+  border-color: var(--primary-purple);
+}
+
+.rarityLegendary {
+  border-color: var(--accent-gold);
+}
+
+.rarityBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rarityBadgeCommon {
+  background-color: var(--warm-light);
+  color: var(--text-secondary);
+}
+
+.rarityBadgeRare {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: var(--primary-blue);
+}
+
+.rarityBadgeEpic {
+  background-color: rgba(168, 85, 247, 0.15);
+  color: var(--primary-purple);
+}
+
+.rarityBadgeLegendary {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: var(--accent-gold);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--warm-light);
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  color: var(--text-secondary);
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.statBoost {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary-green);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.quantityBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.buyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 16px;
+  background-color: var(--accent-gold);
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.buyButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.useButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 16px;
+  background-color: var(--primary-green);
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.useButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.buttonIcon {
+  width: 14px;
+  height: 14px;
+  color: var(--text-light);
+}
+
+.buttonText {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-light);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.actions .buyButton,
+.actions .useButton {
+  flex: 1;
+  padding: 8px 8px;
+}

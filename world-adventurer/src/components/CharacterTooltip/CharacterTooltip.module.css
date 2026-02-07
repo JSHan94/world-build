@@ -1,0 +1,80 @@
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card);
+  border: 2px solid var(--warm-shadow);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 120px;
+  /* Reduced z-index to prevent covering ThoughtBubble (z-index: 10) */
+  /* Tooltip: 8, ThoughtBubble: 10, Selection: 6, Character: 4 */
+  z-index: 8;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--warm-shadow);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.npcBadge {
+  background: var(--primary-yellow);
+  color: var(--text-dark);
+}
+
+.playerBadge {
+  background: var(--primary-cyan);
+  color: var(--text-dark);
+}
+
+.healthRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.healthText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  color: var(--text-gray);
+}

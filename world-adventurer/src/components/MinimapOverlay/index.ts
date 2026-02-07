@@ -1,0 +1,1 @@
+export { MinimapOverlay } from './MinimapOverlay';

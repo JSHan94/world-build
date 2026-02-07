@@ -1,0 +1,84 @@
+/* HeartHealth Component - Health displayed as hearts */
+
+.container {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.heartWrapper {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.heartEmpty {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.heartFilled {
+  position: absolute;
+  color: var(--error-red);
+  animation: heartBeat 0.3s ease-out;
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .container {
+    gap: 3px;
+  }
+
+  .heartWrapper {
+    width: 14px;
+    height: 14px;
+  }
+
+  .heartEmpty,
+  .heartFilled {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    gap: 1px;
+  }
+
+  .heartWrapper {
+    width: 9px;
+    height: 9px;
+  }
+
+  .heartEmpty,
+  .heartFilled {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+@media (max-width: 375px) {
+  .heartWrapper {
+    width: 8px;
+    height: 8px;
+  }
+
+  .heartEmpty,
+  .heartFilled {
+    width: 8px;
+    height: 8px;
+  }
+}

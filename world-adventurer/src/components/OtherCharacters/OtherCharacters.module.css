@@ -1,0 +1,89 @@
+/* Other characters positioned in world space */
+.otherCharacter {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* All characters are clickable */
+.interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.interactive:hover {
+  filter: brightness(1.1);
+}
+
+/* Selected character gets higher z-index */
+.selected {
+  z-index: 6;
+}
+
+/* Sprite wrapper for selection box positioning */
+.spriteWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Selection box: animated rectangle around selected character */
+.selectionBox {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--primary-cyan);
+  border-radius: 4px;
+  pointer-events: none;
+  animation: selectionPulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--glow-cyan-40, rgba(0, 212, 255, 0.4));
+}
+
+@keyframes selectionPulse {
+  0%, 100% {
+    opacity: 1;
+    border-color: var(--primary-cyan);
+  }
+  50% {
+    opacity: 0.6;
+    border-color: var(--accent-gold);
+  }
+}
+
+/* Character name label */
+.characterName {
+  font-size: 10px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* Base NPC name style */
+.npcName {
+  color: var(--primary-yellow, #ffd700);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Tactical mode color variants */
+.npcName_aggressive {
+  color: #ff4444;
+  text-shadow: 0 1px 4px rgba(255, 68, 68, 0.6);
+}
+
+.npcName_evasive {
+  color: #44ff44;
+  text-shadow: 0 1px 4px rgba(68, 255, 68, 0.6);
+}
+
+.npcName_stationary {
+  color: #ffdd44;
+  text-shadow: 0 1px 4px rgba(255, 221, 68, 0.6);
+}

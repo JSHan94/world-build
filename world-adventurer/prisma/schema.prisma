@@ -1,0 +1,166 @@
+// Prisma schema for World Adventurer
+// Minimal schema for agent (character) system
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  wallet        String   @unique
+  name          String?
+  avatar        String?
+  score         Int      @default(0)
+  verified      Boolean  @default(false)
+  nullifierHash String?  @unique @map("nullifier_hash")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  stats     Stats?
+  inventory UserInventory[]
+  quests    UserQuest[]
+
+  @@map("users")
+}
+
+model Stats {
+  userId String @id @map("user_id")
+  str    Int    @default(0)
+  agi    Int    @default(0)
+  int    Int    @default(0)
+  luk    Int    @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("stats")
+}
+
+model ShopItem {
+  id          String @id @default(uuid())
+  name        String
+  description String
+  category    String
+  stat        String?
+  boostAmount Int    @default(1)
+  price       Int
+  rarity      String @default("common")
+  iconId      String? @map("icon_id")
+
+  inventory UserInventory[]
+
+  @@map("shop_items")
+}
+
+model UserInventory {
+  id       String @id @default(uuid())
+  userId   String @map("user_id")
+  itemId   String @map("item_id")
+  quantity Int    @default(1)
+
+  user User     @relation(fields: [userId], references: [id])
+  item ShopItem @relation(fields: [itemId], references: [id])
+
+  @@unique([userId, itemId])
+  @@map("user_inventory")
+}
+
+model Quest {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  type        String
+  objective   Json
+  reward      Int
+  createdAt   DateTime @default(now())
+
+  userQuests UserQuest[]
+
+  @@map("quests")
+}
+
+model UserQuest {
+  id        String    @id @default(uuid())
+  userId    String    @map("user_id")
+  questId   String    @map("quest_id")
+  progress  Int       @default(0)
+  completed Boolean   @default(false)
+  claimedAt DateTime? @map("claimed_at")
+
+  user  User  @relation(fields: [userId], references: [id])
+  quest Quest @relation(fields: [questId], references: [id])
+
+  @@unique([userId, questId])
+  @@map("user_quests")
+}
+
+model WorldMap {
+  id               String   @id @default(uuid())
+  name             String
+  centerLat        Float    @map("center_lat")
+  centerLng        Float    @map("center_lng")
+  activationRadius Int      @default(500) @map("activation_radius")
+  widthTiles       Int      @default(24) @map("width_tiles")
+  heightTiles      Int      @default(32) @map("height_tiles")
+  tileConfig       Json     @default("{}") @map("tile_config")
+  seed             Int?
+  biome            String   @default("grass")
+  priority         Int      @default(0)
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("world_maps")
+}
+
+// ========== Agent AI Models ==========
+
+model NpcProfile {
+  id            String   @id
+  name          String
+  personality   String
+  traits        Json     @default("[]")
+  background    String?
+  goals         Json     @default("[]")
+  relationships Json     @default("{}")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  memories AgentMemory[]
+  plans    AgentPlan[]
+
+  @@map("npc_profiles")
+}
+
+model AgentMemory {
+  id         String   @id @default(uuid())
+  npcId      String   @map("npc_id")
+  content    String
+  memoryType String   @default("observation") @map("memory_type")
+  importance Int      @default(1) @db.SmallInt
+  gameTick   BigInt   @map("game_tick")
+  metadata   Json     @default("{}")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  npc NpcProfile @relation(fields: [npcId], references: [id], onDelete: Cascade)
+
+  @@index([npcId, createdAt(sort: Desc)])
+  @@index([npcId, importance(sort: Desc)])
+  @@map("agent_memories")
+}
+
+model AgentPlan {
+  id          String    @id @default(uuid())
+  npcId       String    @map("npc_id")
+  planText    String    @map("plan_text")
+  actions     Json
+  currentStep Int       @default(0) @map("current_step")
+  status      String    @default("active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  completedAt DateTime? @map("completed_at")
+
+  npc NpcProfile @relation(fields: [npcId], references: [id], onDelete: Cascade)
+
+  @@index([npcId, status])
+  @@map("agent_plans")
+}

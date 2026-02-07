@@ -1,0 +1,1 @@
+export { OtherCharacters } from './OtherCharacters';

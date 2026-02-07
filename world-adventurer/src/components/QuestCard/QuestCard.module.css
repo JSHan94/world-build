@@ -1,0 +1,172 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--warm-shadow);
+}
+
+.cardCompleted {
+  opacity: 0.7;
+}
+
+.cardClaimed {
+  opacity: 0.5;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.iconWrapperActive {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: var(--accent-gold);
+}
+
+.iconWrapperCompleted {
+  background-color: rgba(76, 175, 80, 0.15);
+  color: var(--primary-green);
+}
+
+.iconWrapperClaimed {
+  background-color: var(--warm-light);
+  color: var(--text-secondary);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.description {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.progressBarContainer {
+  flex: 1;
+  height: 6px;
+  background-color: var(--warm-light);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: 3px;
+  background-color: var(--accent-gold);
+  transition: width 0.3s ease;
+}
+
+.progressBarComplete {
+  background-color: var(--primary-green);
+}
+
+.progressText {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.rightSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.reward {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rewardIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-gold);
+}
+
+.rewardAmount {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.claimButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 14px;
+  background-color: var(--primary-green);
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.claimButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.claimButtonText {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-light);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.claimedBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+}
+
+.checkIcon {
+  width: 14px;
+  height: 14px;
+  color: var(--text-light);
+}

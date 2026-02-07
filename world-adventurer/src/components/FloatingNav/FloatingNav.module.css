@@ -1,0 +1,200 @@
+/* FloatingNav Component - Circular FAB Menu (bottom-right, expands upward) */
+
+.container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Menu Items Container */
+.menuItems {
+  --fab-item-spacing: 80px;
+  position: relative;
+  pointer-events: none;
+}
+
+.menuItemWrapper {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+/* Individual Menu Item (48px circular button) */
+.menuItem {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--warm-shadow);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text-secondary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.menuItem:hover {
+  background: var(--primary-cyan);
+  border-color: var(--accent-gold);
+  color: var(--text-dark);
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 212, 255, 0.4);
+}
+
+.menuItemActive {
+  background: var(--primary-cyan);
+  border-color: var(--accent-gold);
+  color: var(--text-dark);
+  box-shadow: 0 4px 16px rgba(0, 212, 255, 0.5);
+}
+
+.menuItemActive:hover {
+  transform: scale(1.05);
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  right: 60px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid var(--warm-shadow);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* FAB Trigger Button (56px circular) */
+.fabButton {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid var(--primary-cyan);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.fabButton:hover {
+  background: var(--primary-cyan);
+  border-color: var(--accent-gold);
+  color: var(--text-dark);
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.5);
+}
+
+.fabButton:active {
+  transform: scale(0.95);
+}
+
+.fabButtonOpen {
+  background: var(--error-red);
+  border-color: var(--error-red);
+  box-shadow: 0 6px 20px rgba(255, 87, 51, 0.5);
+}
+
+.fabButtonOpen:hover {
+  background: var(--error-red);
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 24px rgba(255, 87, 51, 0.6);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .container {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+  }
+
+  .menuItems {
+    --fab-item-spacing: 68px;
+  }
+
+  .menuItem {
+    width: 44px;
+    height: 44px;
+  }
+
+  .fabButton {
+    width: 52px;
+    height: 52px;
+  }
+
+  .menuItemWrapper {
+    gap: 12px;
+  }
+
+  .tooltip {
+    right: 56px;
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    right: 8px;
+  }
+
+  .menuItems {
+    --fab-item-spacing: 52px;
+  }
+
+  .menuItem {
+    width: 38px;
+    height: 38px;
+  }
+
+  .fabButton {
+    width: 42px;
+    height: 42px;
+    border-width: 2px;
+  }
+
+  .tooltip {
+    display: none;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    right: 6px;
+  }
+
+  .menuItems {
+    --fab-item-spacing: 48px;
+  }
+
+  .menuItem {
+    width: 36px;
+    height: 36px;
+  }
+
+  .fabButton {
+    width: 40px;
+    height: 40px;
+  }
+}

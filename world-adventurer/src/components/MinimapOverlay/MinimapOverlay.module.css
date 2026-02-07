@@ -1,0 +1,140 @@
+/* MinimapOverlay - Toggleable minimap with button */
+
+.wrapper {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 87;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.mapContainer {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid var(--primary-cyan);
+  box-shadow: 0 2px 12px rgba(0, 212, 255, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.mapContainerHidden {
+  display: none;
+}
+
+/* Player Dot (Green) */
+.dotPlayer {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success-green, #4caf50);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.6);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* NPC Dots (Red) */
+.dotNpc {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--error-red, #f44336);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 4px rgba(255, 0, 0, 0.4);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Other Player Dots (Blue) */
+.dotOtherPlayer {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-blue, #2196f3);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 6px rgba(33, 150, 243, 0.5);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--warm-shadow);
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: background-color 0.2s;
+}
+
+.toggleButton:active {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.toggleButtonActive {
+  border-color: var(--primary-cyan);
+  color: var(--primary-cyan);
+}
+
+.toggleIcon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+  .wrapper {
+    top: 12px;
+    right: 12px;
+  }
+
+  .mapContainer {
+    width: 100px;
+    height: 100px;
+  }
+
+  .dotPlayer {
+    width: 6px;
+    height: 6px;
+    border-width: 1px;
+  }
+
+  .dotNpc {
+    width: 4px;
+    height: 4px;
+  }
+
+  .dotOtherPlayer {
+    width: 5px;
+    height: 5px;
+  }
+
+  .toggleButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .toggleIcon {
+    width: 16px;
+    height: 16px;
+  }
+}

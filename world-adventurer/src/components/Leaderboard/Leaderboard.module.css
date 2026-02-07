@@ -1,0 +1,148 @@
+.container {
+  position: fixed;
+  top: 150px;
+  right: 16px;
+  width: 220px;
+  background: rgba(10, 10, 20, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 50;
+  font-family: var(--font-dm-sans);
+}
+
+.header {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--primary-cyan);
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+.list {
+  padding: 4px 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  transition: background 0.15s;
+}
+
+.row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rowSelf {
+  background: rgba(0, 212, 255, 0.12);
+  color: #fff;
+  font-weight: 600;
+}
+
+.rowSelf:hover {
+  background: rgba(0, 212, 255, 0.18);
+}
+
+.rowDead {
+  opacity: 0.45;
+}
+
+.rank {
+  width: 18px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.rankGold {
+  color: #ffd700;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.5);
+}
+
+.rankSilver {
+  color: #c0c0c0;
+  text-shadow: 0 0 6px rgba(192, 192, 192, 0.4);
+}
+
+.rankBronze {
+  color: #cd7f32;
+  text-shadow: 0 0 6px rgba(205, 127, 50, 0.4);
+}
+
+.rankDefault {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.kills {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
+}
+
+.score {
+  width: 40px;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary-green);
+  flex-shrink: 0;
+}
+
+/* ========== Mobile ========== */
+@media (max-width: 768px) {
+  .container {
+    width: 180px;
+    top: 140px;
+    right: 12px;
+  }
+
+  .header {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+
+  .row {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .list {
+    max-height: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 160px;
+    top: 130px;
+    right: 8px;
+  }
+
+  .row {
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .kills {
+    display: none;
+  }
+}

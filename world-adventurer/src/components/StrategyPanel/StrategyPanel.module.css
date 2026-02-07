@@ -1,0 +1,272 @@
+/* StrategyPanel Component - 64x64px large buttons, bottom center position */
+
+.panel {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--warm-shadow);
+  border-radius: 16px;
+  z-index: 90;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+}
+
+/* Energy bar container */
+.energyContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.energyBar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.energyFill {
+  height: 100%;
+  background: #4488ff;
+  border-radius: 3px;
+  transition: width 0.2s ease;
+}
+
+.energyFill.energyLow {
+  background: #ff6644;
+  animation: energyPulse 0.8s ease-in-out infinite;
+}
+
+.energyText {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  color: #4488ff;
+  min-width: 28px;
+  text-align: right;
+}
+
+/* Lock overlay when energy depleted */
+.lockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 0, 0, 0.25);
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: 'DM Sans', sans-serif;
+  color: #ff4444;
+  letter-spacing: 2px;
+  z-index: 10;
+  pointer-events: none;
+  animation: lockFlash 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes lockFlash {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+@keyframes energyPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.button {
+  width: 64px;
+  height: 72px;
+  border-radius: 12px;
+  border: 2px solid var(--warm-shadow);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.button:hover {
+  border-color: var(--primary-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button.active {
+  border: 3px solid var(--accent-gold);
+  background: var(--primary-cyan);
+  color: var(--text-dark);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button.disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cost {
+  font-size: 9px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.cooldown {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  animation: cooldownFade 1s linear forwards;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@keyframes cooldownFade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .panel {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .buttons {
+    gap: 12px;
+  }
+
+  .button {
+    width: 56px;
+    height: 64px;
+  }
+
+  .icon {
+    font-size: 24px;
+  }
+
+  .label {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 6px;
+    gap: 3px;
+    border-radius: 12px;
+  }
+
+  .buttons {
+    gap: 6px;
+  }
+
+  /* Icon-only square buttons */
+  .button {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .icon {
+    font-size: 18px;
+  }
+
+  /* Hide label and cost text, icon only */
+  .label {
+    display: none;
+  }
+
+  .cost {
+    display: none;
+  }
+
+  /* Thin energy bar, hide text */
+  .energyBar {
+    height: 4px;
+  }
+
+  .energyText {
+    display: none;
+  }
+
+  .energyContainer {
+    padding: 0 2px;
+  }
+}
+
+@media (max-width: 375px) {
+  .panel {
+    padding: 5px;
+  }
+
+  .buttons {
+    gap: 4px;
+  }
+
+  .button {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  .icon {
+    font-size: 16px;
+  }
+
+  .energyBar {
+    height: 3px;
+  }
+}

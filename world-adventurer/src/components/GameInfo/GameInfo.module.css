@@ -1,0 +1,82 @@
+/* GameInfo Component - Compact floating game statistics */
+
+.container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--warm-shadow);
+  border-radius: 12px;
+  z-index: 87;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon {
+  color: var(--primary-cyan);
+  flex-shrink: 0;
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background: var(--warm-shadow);
+  opacity: 0.5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .container {
+    top: 12px;
+    padding: 6px 14px;
+    font-size: 11px;
+    gap: 6px;
+    max-width: calc(100vw - 170px);
+  }
+
+  .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .divider {
+    height: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 6px 10px;
+    font-size: 10px;
+    gap: 4px;
+    max-width: calc(100vw - 130px);
+  }
+
+  .infoItem {
+    gap: 3px;
+  }
+
+  .icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  .divider {
+    display: none;
+  }
+}
